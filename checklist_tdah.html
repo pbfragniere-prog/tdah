@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checklist TDAH</title>
+<link rel="manifest" href="manifest.json">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f8f8;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+    header {
+        background: linear-gradient(90deg, #4caf50, #2196f3);
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        font-size: 1.5rem;
+    }
+    .container {
+        max-width: 600px;
+        margin: 1rem auto;
+        padding: 1rem;
+    }
+    .item {
+        display: flex;
+        align-items: center;
+        background: white;
+        margin-bottom: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .item img {
+        width: 32px;
+        height: 32px;
+        margin-right: 0.5rem;
+    }
+    .item label {
+        flex: 1;
+    }
+    input[type="checkbox"] {
+        transform: scale(1.5);
+        margin-right: 0.5rem;
+    }
+    .checked label {
+        text-decoration: line-through;
+        color: #888;
+    }
+</style>
+<link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>Checklist TDAH</header>
+<div class="container" id="checklist">
+    <!-- Items will be injected by JS -->
+</div>
+<script>
+const items = [
+    { text: "Comprendre le TDAH", icon: "icons/understand.png" },
+    { text: "Instaurer des routines claires", icon: "icons/routine.png" },
+    { text: "Décomposer les tâches", icon: "icons/tasks.png" },
+    { text: "Créer un environnement organisé", icon: "icons/environment.png" },
+    { text: "Utiliser des outils adaptés", icon: "icons/tools.png" },
+    { text: "Favoriser la communication positive", icon: "icons/communication.png" },
+    { text: "Encourager l’activité physique", icon: "icons/activity.png" },
+    { text: "Soutenir la régulation émotionnelle", icon: "icons/emotion.png" },
+    { text: "Valoriser les réussites", icon: "icons/success.png" },
+    { text: "Chercher un soutien professionnel", icon: "icons/support.png" }
+];
+
+const container = document.getElementById('checklist');
+
+items.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.id = 'item-' + index;
+    const label = document.createElement('label');
+    label.htmlFor = checkbox.id;
+    label.textContent = item.text;
+    const img = document.createElement('img');
+    img.src = item.icon;
+
+    // Load saved state
+    const saved = localStorage.getItem(checkbox.id);
+    if (saved === 'true') {
+        checkbox.checked = true;
+        div.classList.add('checked');
+    }
+
+    checkbox.addEventListener('change', () => {
+        localStorage.setItem(checkbox.id, checkbox.checked);
+        if (checkbox.checked) {
+            div.classList.add('checked');
+        } else {
+            div.classList.remove('checked');
+        }
+    });
+
+    div.appendChild(img);
+    div.appendChild(checkbox);
+    div.appendChild(label);
+    container.appendChild(div);
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+</body>
+</html>
